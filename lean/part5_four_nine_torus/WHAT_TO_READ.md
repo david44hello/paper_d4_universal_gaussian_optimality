@@ -1,0 +1,42 @@
+# Reading the checkerboard torus proofs
+
+Theorem numbers as in version 1 of the paper.
+
+Read [Results.lean](Torus/Results.lean) for Theorems 1 and 3, [Quadrature.lean](Torus/Quadrature.lean) for Theorem 2 and [Proposition.lean](Torus/Proposition.lean) for the stability proposition. Read the four statements in [RegistryChallenge.lean](RegistryChallenge.lean) and the definitions they reference for all hypotheses.
+
+The comments above the compared theorems name all hypotheses. All other comments of the library, also those at the head of a file, are short descriptions. They do not always repeat each hypothesis. What is proved is the Lean statement below the comment.
+
+## The torus
+
+[Statements.lean](Torus/Statements.lean) represents each point by four unit complex numbers. Negating all four corresponds to adding the all-half period. The first phase selects the representative with positive real part, including the positive imaginary unit at the boundary. [Flat.lean](Torus/Flat.lean) recovers the quotient distance from the two choices of lift. The definition of `V` in [Statements.lean](Torus/Statements.lean) sums the Gaussian over the two cosets of integer vectors. [Four.lean](Torus/Four.lean) proves that a positive normalization converts the sum into a product expression with parameter q = exp(−π²/b).
+
+The three sign bits in `Weights.codeword` in [Statements.lean](Torus/Statements.lean) parametrize the signed codes. [Weights.lean](Torus/Weights.lean) identifies the members of each code. Simultaneous reversal fixes the subgroup. The first two coordinates serve as indices, and the last two are their signed sum and difference. This also accounts for coordinate permutations. [Clique.lean](Torus/Clique.lean) classifies the nine-element sets satisfying the pair condition.
+
+## The comparison for nine and four points
+
+1. [Theta.lean](Torus/Theta.lean) establishes the one-dimensional Fourier and product identities. [Symmetry.lean](Torus/Symmetry.lean) proves the Hadamard symmetry of the Gaussian and the first shell.
+2. [Triple.lean](Torus/Triple.lean) proves that for every 0 < x < 1 the unique zero of J in the fourth cosine is 4x³ − 3x. This includes the endpoint value −1 when x = 1/2. The proof uses a strict comparison on either side of the zero. For x > 1/2 a variation at fixed root sum then rules out a minimum. [Chamber.lean](Torus/Chamber.lean) gives the chamber classification. [Concrete.lean](Torus/Concrete.lean) applies the derivative and exclusion tests to the actual products.
+3. [Hot.lean](Torus/Hot.lean) treats 17/20 ≤ q < 1, bounding the needed positive series from below by a finite subsum. On the other branch [Bernstein.lean](Torus/Bernstein.lean) constructs the integer tests and proves their connection to the finite polynomial. The proof evaluates long homogeneous polynomials in blocks. The lemma `low_eq` proves that retaining only the low binary digits, with a correction for negative inputs, gives exactly the required remainder. At removable singularities use the polynomial identity and `certificate_pos`. The raw quotient is used only with nonzero denominators. [ColdTail.lean](Torus/ColdTail.lean) controls the omitted shells using differences of secants and the zero derivative at contact. [Cold.lean](Torus/Cold.lean) proves the three estimates for 0 < q ≤ 17/20.
+4. [Reduction.lean](Torus/Reduction.lean) and [Arcs.lean](Torus/Arcs.lean) yield the supporting plane. The strict third-curve comparison at its last endpoint and the four-point bound force a positive slope. [Energy.lean](Torus/Energy.lean) splits the excess into three terms. All three are nonnegative for a supporting slope and collision probability at least 1/9. Collision probability is the mass of the diagonal under the product law. [Diagonal.lean](Torus/Diagonal.lean) proves that this equals the sum of squared atom masses, including for a law with a diffuse part. [Rigidity.lean](Torus/Rigidity.lean), [Clique.lean](Torus/Clique.lean) and [Nine.lean](Torus/Nine.lean) identify the support at equality. [Empirical.lean](Torus/Empirical.lean) keeps track of the nine self terms. [FourPoint.lean](Torus/FourPoint.lean) proves the separate four-point comparison and equality criterion.
+
+## The two-shell quadrature
+
+`Quadrature` in [Statements.lean](Torus/Statements.lean) specifies the complex characters whose integrals vanish. [Characters.lean](Torus/Characters.lean) derives the real moment equations for a probability law. [Polynomial.lean](Torus/Polynomial.lean) and [Atom.lean](Torus/Atom.lean) use nine times the paper's polynomial, with mean nine and value 81 at the atom. At equality the other mass lies on the 32 translated nodes of [Lift.lean](Torus/Lift.lean). The finite moment equations identify the two opposite triples in each pair. Their 16 masses form an additive four-by-four table in [Weights.lean](Torus/Weights.lean). Shifting the two sets of potentials by opposite constants makes both nonnegative. Multiplying these eight numbers by nine gives the mixture weights, which sum to one. [Witness.lean](Torus/Witness.lean) checks that every signed code attains the bound.
+
+## Stability
+
+[Statements.lean](Torus/Statements.lean) states both conclusions for probability measures with collision probability at least 1/9. The matching estimate requires sufficiently small normalized excess. [QuadraticUniform.lean](Torus/QuadraticUniform.lean) treats the two closed branches of the slope separately at the switch. The Hessian and the Taylor expansion give the uniform quadratic bound on the distance to a node. [Concentration.lean](Torus/Concentration.lean) uses a finite cover to find nine large atoms. [Near.lean](Torus/Near.lean) rules out ten points with every distinct pair within chord distance 1/10 of the prescribed differences. It matches the nine rounded points to a translated code. The ten-point exclusion controls the remaining mass, including any nonatomic part.
+
+## Euclidean transfer
+
+[Statements.lean](Torus/Statements.lean) defines the hypotheses and conclusion of Theorem 3. The label bijections in [Transfer.lean](Torus/Transfer.lean) preserve multiplicities. Density, the boundary estimates, the three limiting regimes and the argument for mixtures are proved there. [TransferGap.lean](Torus/TransferGap.lean) converts the open unit gap into the required finite Fourier conditions. [Periodic.lean](Torus/Periodic.lean) relates full interaction rows to torus energy. [LatticeLift.lean](Torus/LatticeLift.lean) and [LiftExact.lean](Torus/LiftExact.lean) use an explicit orthogonal transformation for nine translates. This proves the identification directly, without appealing to the separate lattice classification in Section 6.3 of the Fourier gaps paper.
+
+Of the four compared results, only Theorem 3 uses the three prior results named in the [README](README.md). [Attain.lean](Torus/Attain.lean) gives a separate proof in the library that the bound is attained, using those same inputs. It constructs admissible lifts at each period scale and bounds the truncated rows by the complete lattice rows. The comparison checks the Lean statements against the proofs. The [claim map](CLAIM_MAP.tsv) relates these statements to the manuscript.
+
+## Reproducing the checks
+
+Run `./scripts/check.sh` to verify the input hashes, scan the source, compile both sides, report the kernel axioms and run Comparator. The challenge repeats the mathematical definitions of `Torus/Statements.lean` in the same order and supplies four statements. The solution imports the proved library.
+
+For additional checks run `./scripts/kernel_replay.sh`. The two native Lean checkers replay the modules. The script then exports the safe declarations of the library and solution, including private proofs. It records the names and the excluded compiler declarations in a fresh directory under `.lake`. It checks coverage, records the digest and sends the same export to the native checkers in export mode, lean4lean, con-leche, con-ron and nanoda. The final comparison explicitly requests the extra kernels with a single worker for con-leche and con-ron.
+
+The bundled nanoda is version 0.4.31. To include version 0.4.32 in the library replay, set `NANODA_BIN` to its executable path. Both versions implement the same checker. The script asks nanoda to print the permitted axioms and checks the declaration count and success message. The additional checks can take considerably longer than the ordinary build.

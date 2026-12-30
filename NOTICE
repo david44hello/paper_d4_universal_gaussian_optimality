@@ -1,0 +1,10 @@
+Gaussian Optimality of D4 at Every Rate in Cases of the Torquato–Stillinger (2008) Conjecture: FCC and Triangular Layers, Local Perturbations, Separated Defect Clusters, and Selected Checkerboard Tori
+Version 1. Dependencies and rights notice.
+
+Copyright (C) Dave Goel 2026--now. All rights reserved.
+
+The two Lean 4 subprojects assembled under lean/ (Part I and Part V) are
+original Lean 4 work by Dave Goel. Lean 4, Mathlib, and their dependencies
+are external dependencies obtained separately by Lake and retain their own
+licenses; their pinned revisions are listed in each subproject's
+lean-toolchain and lake-manifest.json.

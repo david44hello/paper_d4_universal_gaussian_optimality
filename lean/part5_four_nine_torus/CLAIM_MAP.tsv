@@ -1,0 +1,5 @@
+paper_claim	paper_section	lean_declaration	scope_class	scope_notes	comparator
+Theorem 1	I and II–V	Torus.theorem1	PROVED	All positive rates, nine and four occurrences, and probability measures with collision probability at least 1/9 including the diagonal. Exact minimizers up to translation and symmetry.	yes
+Theorem 2	I and V.1–4	Torus.theorem2	PROVED	Two-shell quadrature for probability laws. Atom bound 1/9 and convex decomposition at equality into eight signed code laws after centering. Attainment is proved separately in Torus.theorem2_sharp in the library.	yes
+Theorem 3	I and VI	Torus.theorem3	PROVED GIVEN	Three hypotheses in Torus.Transfer. GTheorem2, LocalTheorem including Appendix Q, and KissingBound. A common tolerance for both original period shapes, all rates and mixtures. Periodic rigidity for Gaussians and nonzero mixtures of finite lattice energy.	yes
+Proposition	Part V.5	Torus.proposition	PROVED	Arbitrary Borel probability laws, collision probability at least 1/9. Zero excess characterizes the minimizing laws. For small excess the estimates on positions, weights and remaining mass are uniform on compact subsets of the open parameter interval.	yes
